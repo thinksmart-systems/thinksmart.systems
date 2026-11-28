@@ -4,32 +4,292 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>ThinkSmart Systems</title>
-    <meta name="description" content="ThinkSmart Systems" />
-    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Calm, local-first instruments for first-principles thinking, learning, and research."
+    />
+    <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#070708" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ThinkSmart Systems" />
     <meta property="og:title" content="ThinkSmart Systems" />
+    <meta
+      property="og:description"
+      content="Calm, local-first instruments for first-principles thinking, learning, and research."
+    />
     <meta property="og:url" content="https://thinksmart.systems" />
     <meta property="og:image" content="https://thinksmart.systems/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+    />
   </head>
   <body>
-    <main class="stage" aria-label="ThinkSmart Systems interactive emblem">
-      <h1 class="sr-only">ThinkSmart Systems</h1>
-      <canvas id="emblem-canvas" aria-hidden="true"></canvas>
-      <div id="fallback-root" class="fallback" hidden></div>
-      <noscript>
-        <div class="fallback">
-          <svg viewBox="0 0 320 320" width="240" height="240" role="img" aria-label="ThinkSmart Systems">
-            <path fill="#F2F0EA" fill-rule="evenodd" d="M 0 0 H 320.0 V 320.0 H 0 Z M 15.2 15.2 V 304.8 H 304.8 V 15.2 Z" />
-            <path fill="#F2F0EA" d="M 13.7 13.7 L 103.1568 13.7 L 103.1568 15.2000 A 106.0000 106.0000 0 0 1 174.0000 115.2000 L 174.0000 118.0000 A 20.0000 20.0000 0 0 0 176.0545 126.8295 L 198.4809 172.4097 A 7.0000 7.0000 0 0 1 193.7017 182.3370 L 180.6765 185.1979 A 8.5000 8.5000 0 0 0 174.0000 193.5000 L 174.0000 240.0000 A 22.4000 22.4000 0 0 1 151.6000 262.4000 L 123.0000 262.4000 A 13.0000 13.0000 0 0 0 110.0000 275.4000 L 110.0000 304.8000 L 110.0000 306.3 L 13.7 306.3 Z" />
-            <path fill="#F2F0EA" d="M 163.3277 13.7 L 163.3277 15.2000 A 100.2000 100.2000 0 0 1 257.2000 115.2000 L 257.2000 118.0000 A 25.8000 25.8000 0 0 0 259.8504 129.3901 L 282.2767 174.9702 A 1.2000 1.2000 0 0 1 281.4574 176.6721 L 268.4323 179.5329 A 14.3000 14.3000 0 0 0 257.2000 193.5000 L 257.2000 240.0000 A 16.6000 16.6000 0 0 1 240.6000 256.6000 L 212.0000 256.6000 A 18.8000 18.8000 0 0 0 193.2000 275.4000 L 193.2000 304.8000 L 193.2000 306.3 L 204.8000 306.3 L 204.8000 304.8000 L 204.8000 275.4000 A 7.2000 7.2000 0 0 1 212.0000 268.2000 L 240.6000 268.2000 A 28.2000 28.2000 0 0 0 268.8000 240.0000 L 268.8000 193.5000 A 2.7000 2.7000 0 0 1 270.9208 190.8629 L 283.9460 188.0020 A 12.8000 12.8000 0 0 0 292.6851 169.8491 L 270.2587 124.2690 A 14.2000 14.2000 0 0 1 268.8000 118.0000 L 268.8000 115.2000 A 111.8000 111.8000 0 0 0 206.9924 15.2000 L 206.9924 13.7 Z" />
-          </svg>
+    <a href="#monograph-heading" class="skip-link visually-hidden">Skip to content</a>
+
+    <main id="top">
+      <section class="hero" aria-label="ThinkSmart Systems interactive emblem">
+        <div
+          class="hero-stage"
+          id="hero-stage"
+          role="img"
+          aria-label="Interactive 3D titanium ThinkSmart Systems emblem"
+        >
+          <canvas id="emblem-canvas" aria-hidden="true"></canvas>
+          <div id="fallback-root" class="fallback" hidden></div>
+          <noscript>
+            <div class="fallback">
+              <svg viewBox="0 0 320 320" width="240" height="240" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  d="M 0 0 H 320.0 V 320.0 H 0 Z M 15.2 15.2 V 304.8 H 304.8 V 15.2 Z"
+                />
+                <path
+                  fill="currentColor"
+                  d="M 13.7 13.7 L 103.1568 13.7 L 103.1568 15.2000 A 106.0000 106.0000 0 0 1 174.0000 115.2000 L 174.0000 118.0000 A 20.0000 20.0000 0 0 0 176.0545 126.8295 L 198.4809 172.4097 A 7.0000 7.0000 0 0 1 193.7017 182.3370 L 180.6765 185.1979 A 8.5000 8.5000 0 0 0 174.0000 193.5000 L 174.0000 240.0000 A 22.4000 22.4000 0 0 1 151.6000 262.4000 L 123.0000 262.4000 A 13.0000 13.0000 0 0 0 110.0000 275.4000 L 110.0000 304.8000 L 110.0000 306.3 L 13.7 306.3 Z"
+                />
+                <path
+                  fill="currentColor"
+                  d="M 163.3277 13.7 L 163.3277 15.2000 A 100.2000 100.2000 0 0 1 257.2000 115.2000 L 257.2000 118.0000 A 25.8000 25.8000 0 0 0 259.8504 129.3901 L 282.2767 174.9702 A 1.2000 1.2000 0 0 1 281.4574 176.6721 L 268.4323 179.5329 A 14.3000 14.3000 0 0 0 257.2000 193.5000 L 257.2000 240.0000 A 16.6000 16.6000 0 0 1 240.6000 256.6000 L 212.0000 256.6000 A 18.8000 18.8000 0 0 0 193.2000 275.4000 L 193.2000 304.8000 L 193.2000 306.3 L 204.8000 306.3 L 204.8000 304.8000 L 204.8000 275.4000 A 7.2000 7.2000 0 0 1 212.0000 268.2000 L 240.6000 268.2000 A 28.2000 28.2000 0 0 0 268.8000 240.0000 L 268.8000 193.5000 A 2.7000 2.7000 0 0 1 270.9208 190.8629 L 283.9460 188.0020 A 12.8000 12.8000 0 0 0 292.6851 169.8491 L 270.2587 124.2690 A 14.2000 14.2000 0 0 1 268.8000 118.0000 L 268.8000 115.2000 A 111.8000 111.8000 0 0 0 206.9924 15.2000 L 206.9924 13.7 Z"
+                />
+              </svg>
+            </div>
+          </noscript>
         </div>
-      </noscript>
+      </section>
+
+      <div class="monograph" id="monograph">
+        <header class="site-header">
+          <div class="header-inner">
+            <a href="#top" class="brand-lockup" aria-label="ThinkSmart Systems">
+              <svg class="brand-mark" viewBox="0 0 320 320" width="20" height="20" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  d="M 0 0 H 320.0 V 320.0 H 0 Z M 15.2 15.2 V 304.8 H 304.8 V 15.2 Z"
+                />
+                <path
+                  fill="currentColor"
+                  d="M 13.7 13.7 L 103.1568 13.7 L 103.1568 15.2000 A 106.0000 106.0000 0 0 1 174.0000 115.2000 L 174.0000 118.0000 A 20.0000 20.0000 0 0 0 176.0545 126.8295 L 198.4809 172.4097 A 7.0000 7.0000 0 0 1 193.7017 182.3370 L 180.6765 185.1979 A 8.5000 8.5000 0 0 0 174.0000 193.5000 L 174.0000 240.0000 A 22.4000 22.4000 0 0 1 151.6000 262.4000 L 123.0000 262.4000 A 13.0000 13.0000 0 0 0 110.0000 275.4000 L 110.0000 304.8000 L 110.0000 306.3 L 13.7 306.3 Z"
+                />
+                <path
+                  fill="currentColor"
+                  d="M 163.3277 13.7 L 163.3277 15.2000 A 100.2000 100.2000 0 0 1 257.2000 115.2000 L 257.2000 118.0000 A 25.8000 25.8000 0 0 0 259.8504 129.3901 L 282.2767 174.9702 A 1.2000 1.2000 0 0 1 281.4574 176.6721 L 268.4323 179.5329 A 14.3000 14.3000 0 0 0 257.2000 193.5000 L 257.2000 240.0000 A 16.6000 16.6000 0 0 1 240.6000 256.6000 L 212.0000 256.6000 A 18.8000 18.8000 0 0 0 193.2000 275.4000 L 193.2000 304.8000 L 193.2000 306.3 L 204.8000 306.3 L 204.8000 304.8000 L 204.8000 275.4000 A 7.2000 7.2000 0 0 1 212.0000 268.2000 L 240.6000 268.2000 A 28.2000 28.2000 0 0 0 268.8000 240.0000 L 268.8000 193.5000 A 2.7000 2.7000 0 0 1 270.9208 190.8629 L 283.9460 188.0020 A 12.8000 12.8000 0 0 0 292.6851 169.8491 L 270.2587 124.2690 A 14.2000 14.2000 0 0 1 268.8000 118.0000 L 268.8000 115.2000 A 111.8000 111.8000 0 0 0 206.9924 15.2000 L 206.9924 13.7 Z"
+                />
+              </svg>
+              <span class="brand-wordmark">ThinkSmart Systems</span>
+            </a>
+
+            <nav aria-label="Primary">
+              <ul class="nav-links" role="list">
+                <li class="nav-anchor"><a href="#architecture">Instruments</a></li>
+                <li class="nav-anchor"><a href="#principles">Principles</a></li>
+                <li>
+                  <a href="https://github.com/thinksmart-systems" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span><span class="ext-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+
+        <section class="section intro-section" aria-labelledby="monograph-heading">
+          <div class="container">
+            <h1 id="monograph-heading" tabindex="-1">Calm instruments for first-principles thinking.</h1>
+            <p class="intro-lead">
+              Local-first software where data stays on your machine, arithmetic stays deterministic, and judgment stays yours.
+            </p>
+          </div>
+        </section>
+
+        <section class="section architecture-section" id="architecture" aria-labelledby="architecture-heading">
+          <div class="container">
+            <div class="section-header">
+              <h2 id="architecture-heading">One substrate, focused instruments.</h2>
+              <p class="section-intro">
+                Every ThinkSmart instrument shares a single local-first runtime. Alan provides the file-native agent kernel; M3 and Slowpage build focused workspaces directly on top of it.
+              </p>
+            </div>
+
+            <div class="arch-stack">
+              <div class="instruments-grid">
+                <article class="instrument-bay">
+                  <p class="bay-role">Built on Alan · Equity research</p>
+                  <div class="bay-title-row">
+                    <h3>M3</h3>
+                    <span class="bay-tagline">The research instrument for patient investors.</span>
+                  </div>
+                  <p class="bay-summary">
+                    Local-first US equity lakehouse, deterministic SEC EDGAR XBRL accounting in Rust, and four-lens adversarial thesis review powered by Alan.
+                  </p>
+                  <div class="bay-links">
+                    <a
+                      href="https://m3.thinksmart.systems"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="primary-domain-link"
+                    >
+                      <span>m3.thinksmart.systems</span><span class="ext-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="https://github.com/thinksmart-systems/m3"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="repo-link"
+                      aria-label="M3 on GitHub"
+                    >GitHub</a>
+                  </div>
+                </article>
+
+                <article class="instrument-bay">
+                  <p class="bay-role">Built on Alan · Deep reading</p>
+                  <div class="bay-title-row">
+                    <h3>Slowpage</h3>
+                    <span class="bay-tagline">Read slower. Understand more.</span>
+                  </div>
+                  <p class="bay-summary">
+                    Native macOS EPUB and PDF reader with book-grade typesetting, line-anchored marginalia, and an in-process @alan reading companion.
+                  </p>
+                  <div class="bay-links">
+                    <a
+                      href="https://slowpage.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="primary-domain-link"
+                    >
+                      <span>slowpage.app</span><span class="ext-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="https://github.com/thinksmart-systems/slowpage"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="repo-link"
+                      aria-label="Slowpage on GitHub"
+                    >GitHub</a>
+                  </div>
+                </article>
+              </div>
+
+              <div class="arch-bus" aria-hidden="true">
+                <svg class="bus-desktop" viewBox="0 0 1000 36" preserveAspectRatio="none">
+                  <line x1="250" y1="0" x2="250" y2="18" vector-effect="non-scaling-stroke" />
+                  <line x1="750" y1="0" x2="750" y2="18" vector-effect="non-scaling-stroke" />
+                  <line x1="250" y1="18" x2="750" y2="18" vector-effect="non-scaling-stroke" />
+                  <line x1="500" y1="18" x2="500" y2="36" vector-effect="non-scaling-stroke" />
+                </svg>
+                <svg class="bus-mobile" viewBox="0 0 40 28" preserveAspectRatio="none">
+                  <line x1="20" y1="0" x2="20" y2="28" vector-effect="non-scaling-stroke" />
+                </svg>
+              </div>
+
+              <article class="substrate-bay">
+                <div class="substrate-meta">
+                  <p class="bay-role">Substrate · Agent kernel and runtime</p>
+                  <div class="bay-title-row">
+                    <h3>Alan</h3>
+                    <span class="bay-tagline">Everything is a file. Even an agent.</span>
+                  </div>
+                  <div class="bay-links">
+                    <a
+                      href="https://alanworks.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="primary-domain-link"
+                    >
+                      <span>alanworks.app</span><span class="ext-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="https://github.com/thinksmart-systems/alan"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="repo-link"
+                      aria-label="Alan on GitHub"
+                    >GitHub</a>
+                  </div>
+                </div>
+                <p class="substrate-summary">
+                  A programmable personal computing environment built on alan9, where agents run as ordinary processes whose tools, memory, and state live in inspectable namespaces.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section principles-section" id="principles" aria-labelledby="principles-heading">
+          <div class="container principles-grid">
+            <div class="principles-lead">
+              <h2 id="principles-heading">Design principles.</h2>
+            </div>
+
+            <ul class="principles-list" role="list">
+              <li class="principle-item">
+                <h3>Primary sources and exact arithmetic</h3>
+                <p>
+                  Never let a language model guess a verifiable fact or round an accounting figure. Deterministic code computes; models reason over grounded evidence.
+                </p>
+              </li>
+              <li class="principle-item">
+                <h3>Local-first ownership</h3>
+                <p>
+                  Your research, marginalia, and working state live as plain, inspectable files on your own machine, readable without proprietary lock-in.
+                </p>
+              </li>
+              <li class="principle-item">
+                <h3>Human sovereignty</h3>
+                <p>
+                  Software should challenge assumptions and surface counter-evidence without seizing control. Final judgment belongs to the person thinking.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <div class="footer-brand-block">
+              <div class="footer-lockup">
+                <svg class="brand-mark" viewBox="0 0 320 320" width="18" height="18" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M 0 0 H 320.0 V 320.0 H 0 Z M 15.2 15.2 V 304.8 H 304.8 V 15.2 Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M 13.7 13.7 L 103.1568 13.7 L 103.1568 15.2000 A 106.0000 106.0000 0 0 1 174.0000 115.2000 L 174.0000 118.0000 A 20.0000 20.0000 0 0 0 176.0545 126.8295 L 198.4809 172.4097 A 7.0000 7.0000 0 0 1 193.7017 182.3370 L 180.6765 185.1979 A 8.5000 8.5000 0 0 0 174.0000 193.5000 L 174.0000 240.0000 A 22.4000 22.4000 0 0 1 151.6000 262.4000 L 123.0000 262.4000 A 13.0000 13.0000 0 0 0 110.0000 275.4000 L 110.0000 304.8000 L 110.0000 306.3 L 13.7 306.3 Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M 163.3277 13.7 L 163.3277 15.2000 A 100.2000 100.2000 0 0 1 257.2000 115.2000 L 257.2000 118.0000 A 25.8000 25.8000 0 0 0 259.8504 129.3901 L 282.2767 174.9702 A 1.2000 1.2000 0 0 1 281.4574 176.6721 L 268.4323 179.5329 A 14.3000 14.3000 0 0 0 257.2000 193.5000 L 257.2000 240.0000 A 16.6000 16.6000 0 0 1 240.6000 256.6000 L 212.0000 256.6000 A 18.8000 18.8000 0 0 0 193.2000 275.4000 L 193.2000 304.8000 L 193.2000 306.3 L 204.8000 306.3 L 204.8000 304.8000 L 204.8000 275.4000 A 7.2000 7.2000 0 0 1 212.0000 268.2000 L 240.6000 268.2000 A 28.2000 28.2000 0 0 0 268.8000 240.0000 L 268.8000 193.5000 A 2.7000 2.7000 0 0 1 270.9208 190.8629 L 283.9460 188.0020 A 12.8000 12.8000 0 0 0 292.6851 169.8491 L 270.2587 124.2690 A 14.2000 14.2000 0 0 1 268.8000 118.0000 L 268.8000 115.2000 A 111.8000 111.8000 0 0 0 206.9924 15.2000 L 206.9924 13.7 Z"
+                  />
+                </svg>
+                <span>ThinkSmart Systems</span>
+              </div>
+              <p class="footer-colophon">
+                <span>Built cleanly on local files.</span>
+                <span class="footer-curl">curl https://thinksmart.systems</span>
+              </p>
+            </div>
+
+            <nav aria-label="Footer">
+              <ul class="footer-links" role="list">
+                <li><a href="https://alanworks.app" target="_blank" rel="noopener noreferrer">Alan</a></li>
+                <li><a href="https://m3.thinksmart.systems" target="_blank" rel="noopener noreferrer">M3</a></li>
+                <li><a href="https://slowpage.app" target="_blank" rel="noopener noreferrer">Slowpage</a></li>
+                <li><a href="https://github.com/thinksmart-systems" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              </ul>
+            </nav>
+          </div>
+        </footer>
+      </div>
     </main>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

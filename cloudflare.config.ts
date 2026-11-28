@@ -10,7 +10,7 @@ export default defineConfig({
       ASSETS: bindings.assets(),
     },
     assets: {
-      runWorkerFirst: false,
+      runWorkerFirst: ['/', '/index.html'],
     },
     domains: ['thinksmart.systems', 'www.thinksmart.systems'],
   },

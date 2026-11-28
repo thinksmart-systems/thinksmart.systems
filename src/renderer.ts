@@ -109,7 +109,7 @@ export class TitaniumEmblemRenderer {
 
   public start(): void {
     if (this.disposed || this.paused || this.contextLost) return;
-    if (this.reducedMotion) {
+    if (this.reducedMotion && !this.needsMotionSettle()) {
       this.drawFrame(performance.now());
       return;
     }
@@ -202,7 +202,7 @@ export class TitaniumEmblemRenderer {
     if (this.canvas.width !== width || this.canvas.height !== height) {
       this.canvas.width = width;
       this.canvas.height = height;
-      if (this.reducedMotion) {
+      if (this.reducedMotion || this.paused) {
         this.drawFrame(performance.now());
       }
     }
@@ -212,22 +212,16 @@ export class TitaniumEmblemRenderer {
     window.addEventListener('resize', this.resize, { passive: true });
     document.addEventListener('visibilitychange', this.onVisibilityChange);
 
-    this.stage.addEventListener('contentvisibilityautostatechange', (e: Event) => {
-      const skipped = (e as Event & { skipped?: boolean }).skipped ?? false;
-      this.setPaused(skipped || document.hidden);
-    });
-
-    if (!('contentVisibility' in document.documentElement.style)) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            this.setPaused(!entry.isIntersecting || document.hidden);
-          }
-        },
-        { rootMargin: '120px' },
-      );
-      observer.observe(this.stage);
-    }
+    // Always observe stage visibility so GPU rendering pauses while reading Act II.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          this.setPaused(!entry.isIntersecting || document.hidden);
+        }
+      },
+      { rootMargin: '80px' },
+    );
+    observer.observe(this.stage);
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     motionQuery.addEventListener('change', (e) => {
@@ -248,8 +242,12 @@ export class TitaniumEmblemRenderer {
       this.lastPointerY = e.clientY;
       this.velYaw = 0;
       this.velPitch = 0;
-      this.stage.classList.add('is-dragging');
-      this.stage.setPointerCapture(e.pointerId);
+
+      // Capture only non-touch pointers so touch vertical page scrolling stays native.
+      if (e.pointerType !== 'touch') {
+        this.stage.classList.add('is-dragging');
+        this.stage.setPointerCapture(e.pointerId);
+      }
       this.ensureLoop();
     });
 
@@ -268,7 +266,7 @@ export class TitaniumEmblemRenderer {
 
         const sens = 0.0068;
         this.velYaw = dx * sens;
-        this.velPitch = dy * sens;
+        this.velPitch = e.pointerType === 'touch' ? 0 : dy * sens;
         this.yawTarget += this.velYaw;
         this.pitchTarget = Math.max(-1.15, Math.min(1.15, this.pitchTarget + this.velPitch));
       }

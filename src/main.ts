@@ -2,7 +2,7 @@ import './style.css';
 import { renderVectorFallback } from './brand';
 import { TitaniumEmblemRenderer } from './renderer';
 
-const stage = document.querySelector<HTMLElement>('.stage');
+const stage = document.getElementById('hero-stage');
 const canvas = document.getElementById('emblem-canvas') as HTMLCanvasElement | null;
 const fallbackRoot = document.getElementById('fallback-root');
 
