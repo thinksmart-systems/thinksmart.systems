@@ -4,10 +4,10 @@ Minimal v1 website for **ThinkSmart Systems**, centered around a real-time **Web
 
 ## Architecture
 
-- **Exact Vector Mask (`src/brand.ts`)**: Synchronized from [`thinksmart-systems/.github/brand/mark-mono-light.svg`](https://github.com/thinksmart-systems/.github/blob/main/brand/mark-mono-light.svg) and rasterized to `1024×1024` at startup.
-- **Extension-Free GPU Signed Distance Field (`src/shaders/jfa.glsl.ts`)**: Runs a 16-bit fixed-point Jump Flooding Algorithm (`RGBA8`) plus a `3×3` binomial smoothing pass for `C²` edge curvature across all WebGL2 GPUs without float-texture extension requirements.
-- **3D Polished Titanium Raymarcher (`src/shaders/titanium.glsl.ts`)**: Extrudes a constant-radius `C¹` chamfered titanium slab with multi-softbox studio IBL, Grade 5 natural platinum-titanium Fresnel, 1-bounce cutout self-reflection, 5-step AO, ACES Filmic tone mapping, and screen-space dithering.
-- **Tactile Controls & Power Efficiency (`src/renderer.ts`)**: Poised 3/4 resting view, pointer hover tilt, 360° inertial orbit drag, double-click reset, `prefers-reduced-motion` support, and automatic render pausing via `contentvisibilityautostatechange` / `visibilitychange`.
+- **Pure Euclidean Circle-Grid Geometry (`src/brand.ts`)**: Reconstructs Dual Profile using 6 $C^1$-tangent circles and 6 tangent line segments (synchronized from [`thinksmart-systems/.github/brand/mark-mono-light.svg`](https://github.com/thinksmart-systems/.github/blob/main/brand/mark-mono-light.svg)), ensuring exact concentric parallel spacing across both profiles.
+- **Infinite-Resolution Analytic GLSL SDF (`src/shaders/titanium.glsl.ts`)**: Evaluates exact `float32` signed distance and surface normals directly from circular arcs and segments in the fragment shader — zero bitmap rasterization, zero JFA texture hops, and zero side-wall quantization ripples.
+- **Optical Mirror Grade 5 Titanium Material**: Extrudes a `C¹` rounded chamfer slab (`HALF_DEPTH = 0.078`, `BEVEL_R = 0.019`) with Apple-studio softbox + horizon negative-fill lighting, 1-bounce internal cutout self-reflection, 5-step AO, ACES Filmic tone mapping, and screen-space dithering.
+- **Tactile Controls & Power Efficiency (`src/renderer.ts`)**: Poised 3/4 resting pose, pointer hover tilt, 360° inertial orbit drag, double-click reset, `prefers-reduced-motion` support, and automatic render pausing via `contentvisibilityautostatechange` / `visibilitychange`.
 
 ## Development & Deployment
 

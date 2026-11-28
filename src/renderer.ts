@@ -1,24 +1,7 @@
-import { renderEmblemMask } from './brand';
-import {
-  FULLSCREEN_VERT,
-  JFA_COMBINE_FRAG,
-  JFA_SEED_FRAG,
-  JFA_STEP_FRAG,
-  SDF_SMOOTH_FRAG,
-} from './shaders/jfa.glsl';
-import { TITANIUM_FRAG } from './shaders/titanium.glsl';
+import { FULLSCREEN_VERT, TITANIUM_FRAG } from './shaders/titanium.glsl';
 
-const SDF_SIZE = 1024;
 const REST_YAW = -0.22;
 const REST_PITCH = 0.11;
-
-interface ProgramBundle {
-  seed: WebGLProgram;
-  step: WebGLProgram;
-  combine: WebGLProgram;
-  smooth: WebGLProgram;
-  render: WebGLProgram;
-}
 
 function compileShader(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
   const shader = gl.createShader(type);
@@ -51,25 +34,18 @@ function createProgram(gl: WebGL2RenderingContext, vsSource: string, fsSource: s
   return prog;
 }
 
-function createRgba8Texture(gl: WebGL2RenderingContext, size: number): WebGLTexture {
-  const tex = gl.createTexture();
-  if (!tex) throw new Error('Unable to allocate WebGL texture');
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  return tex;
-}
-
 export class TitaniumEmblemRenderer {
   private readonly stage: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
   private readonly gl: WebGL2RenderingContext;
-  private readonly programs: ProgramBundle;
+  private readonly program: WebGLProgram;
   private readonly vao: WebGLVertexArrayObject;
-  private readonly sdfTexture: WebGLTexture;
+
+  private readonly uResolution: WebGLUniformLocation | null;
+  private readonly uRot: WebGLUniformLocation | null;
+  private readonly uLightDrift: WebGLUniformLocation | null;
+  private readonly uTime: WebGLUniformLocation | null;
+  private readonly uReducedMotion: WebGLUniformLocation | null;
 
   private rafId: number | null = null;
   private disposed = false;
@@ -77,7 +53,6 @@ export class TitaniumEmblemRenderer {
   private reducedMotion = false;
   private contextLost = false;
 
-  // Interactive orbital state & inertial spring physics
   private yaw = REST_YAW;
   private pitch = REST_PITCH;
   private yawTarget = REST_YAW;
@@ -119,126 +94,17 @@ export class TitaniumEmblemRenderer {
     if (!vao) throw new Error('Unable to create VAO');
     this.vao = vao;
 
-    this.programs = {
-      seed: createProgram(gl, FULLSCREEN_VERT, JFA_SEED_FRAG),
-      step: createProgram(gl, FULLSCREEN_VERT, JFA_STEP_FRAG),
-      combine: createProgram(gl, FULLSCREEN_VERT, JFA_COMBINE_FRAG),
-      smooth: createProgram(gl, FULLSCREEN_VERT, SDF_SMOOTH_FRAG),
-      render: createProgram(gl, FULLSCREEN_VERT, TITANIUM_FRAG),
-    };
+    this.program = createProgram(gl, FULLSCREEN_VERT, TITANIUM_FRAG);
+    this.uResolution = gl.getUniformLocation(this.program, 'uResolution');
+    this.uRot = gl.getUniformLocation(this.program, 'uRot');
+    this.uLightDrift = gl.getUniformLocation(this.program, 'uLightDrift');
+    this.uTime = gl.getUniformLocation(this.program, 'uTime');
+    this.uReducedMotion = gl.getUniformLocation(this.program, 'uReducedMotion');
 
-    this.sdfTexture = this.buildSdfTexture();
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.resize();
     this.bindEvents();
-  }
-
-  private buildSdfTexture(): WebGLTexture {
-    const gl = this.gl;
-    const maskCanvas = renderEmblemMask(SDF_SIZE);
-
-    const maskTex = createRgba8Texture(gl, SDF_SIZE);
-    gl.bindTexture(gl.TEXTURE_2D, maskTex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, maskCanvas);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-
-    const texA = createRgba8Texture(gl, SDF_SIZE);
-    const texB = createRgba8Texture(gl, SDF_SIZE);
-    const texOutDist = createRgba8Texture(gl, SDF_SIZE);
-    const texInDist = createRgba8Texture(gl, SDF_SIZE);
-    const texRawSdf = createRgba8Texture(gl, SDF_SIZE);
-    const texSmoothSdf = createRgba8Texture(gl, SDF_SIZE);
-
-    const fbo = gl.createFramebuffer();
-    if (!fbo) throw new Error('Unable to create JFA framebuffer');
-
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.viewport(0, 0, SDF_SIZE, SDF_SIZE);
-    gl.bindVertexArray(this.vao);
-
-    const runJfaPass = (seedInside: number, destTex: WebGLTexture) => {
-      // Seed pass -> texA
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texA, 0);
-      gl.useProgram(this.programs.seed);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, maskTex);
-      gl.uniform1i(gl.getUniformLocation(this.programs.seed, 'uMask'), 0);
-      gl.uniform1i(gl.getUniformLocation(this.programs.seed, 'uSeedInside'), seedInside);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-      let src = texA;
-      let dst = texB;
-      gl.useProgram(this.programs.step);
-      const uSrcLoc = gl.getUniformLocation(this.programs.step, 'uSrc');
-      const uStepLoc = gl.getUniformLocation(this.programs.step, 'uStep');
-      const uResLoc = gl.getUniformLocation(this.programs.step, 'uTexRes');
-      gl.uniform1i(uResLoc, SDF_SIZE);
-
-      for (let step = SDF_SIZE >> 1; step >= 1; step >>= 1) {
-        const finalTarget = step === 1 ? destTex : dst;
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, finalTarget, 0);
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, src);
-        gl.uniform1i(uSrcLoc, 0);
-        gl.uniform1i(uStepLoc, step);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        [src, dst] = [dst, src];
-      }
-    };
-
-    runJfaPass(0, texOutDist);
-    runJfaPass(1, texInDist);
-
-    // Combine outside and inside distances -> 16-bit packed signed distance
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texRawSdf, 0);
-    gl.useProgram(this.programs.combine);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texOutDist);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, texInDist);
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, maskTex);
-    gl.uniform1i(gl.getUniformLocation(this.programs.combine, 'uDistOut'), 0);
-    gl.uniform1i(gl.getUniformLocation(this.programs.combine, 'uDistIn'), 1);
-    gl.uniform1i(gl.getUniformLocation(this.programs.combine, 'uMask'), 2);
-    gl.uniform1i(gl.getUniformLocation(this.programs.combine, 'uTexRes'), SDF_SIZE);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    // C2 multi-pass smoothing removes discrete 1024px JFA Voronoi ripples on specular bevels
-    gl.useProgram(this.programs.smooth);
-    const uSmoothSdf = gl.getUniformLocation(this.programs.smooth, 'uSdf');
-    gl.uniform1i(gl.getUniformLocation(this.programs.smooth, 'uTexRes'), SDF_SIZE);
-
-    // Pass 1: texRawSdf -> texSmoothSdf
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texSmoothSdf, 0);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texRawSdf);
-    gl.uniform1i(uSmoothSdf, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    // Pass 2: texSmoothSdf -> texRawSdf
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texRawSdf, 0);
-    gl.bindTexture(gl.TEXTURE_2D, texSmoothSdf);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    // Pass 3: texRawSdf -> texSmoothSdf
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texSmoothSdf, 0);
-    gl.bindTexture(gl.TEXTURE_2D, texRawSdf);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    // Cleanup temporary JFA textures & FBO
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.deleteFramebuffer(fbo);
-    gl.deleteTexture(maskTex);
-    gl.deleteTexture(texA);
-    gl.deleteTexture(texB);
-    gl.deleteTexture(texOutDist);
-    gl.deleteTexture(texInDist);
-    gl.deleteTexture(texRawSdf);
-
-    return texSmoothSdf;
   }
 
   public start(): void {
@@ -317,30 +183,14 @@ export class TitaniumEmblemRenderer {
     const finalPitch = this.pitch + this.hoverTiltY * 0.22 + idlePitch;
 
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-    gl.useProgram(this.programs.render);
+    gl.useProgram(this.program);
     gl.bindVertexArray(this.vao);
 
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.sdfTexture);
-
-    gl.uniform1i(gl.getUniformLocation(this.programs.render, 'uSdf'), 0);
-    gl.uniform1f(gl.getUniformLocation(this.programs.render, 'uTexRes'), SDF_SIZE);
-    gl.uniform2f(
-      gl.getUniformLocation(this.programs.render, 'uResolution'),
-      this.canvas.width,
-      this.canvas.height,
-    );
-    gl.uniform2f(gl.getUniformLocation(this.programs.render, 'uRot'), finalYaw, finalPitch);
-    gl.uniform2f(
-      gl.getUniformLocation(this.programs.render, 'uLightDrift'),
-      this.hoverTiltX * 0.55,
-      -this.hoverTiltY * 0.45,
-    );
-    gl.uniform1f(gl.getUniformLocation(this.programs.render, 'uTime'), t);
-    gl.uniform1f(
-      gl.getUniformLocation(this.programs.render, 'uReducedMotion'),
-      this.reducedMotion ? 1.0 : 0.0,
-    );
+    gl.uniform2f(this.uResolution, this.canvas.width, this.canvas.height);
+    gl.uniform2f(this.uRot, finalYaw, finalPitch);
+    gl.uniform2f(this.uLightDrift, this.hoverTiltX * 0.55, -this.hoverTiltY * 0.45);
+    gl.uniform1f(this.uTime, t);
+    gl.uniform1f(this.uReducedMotion, this.reducedMotion ? 1.0 : 0.0);
 
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -362,7 +212,6 @@ export class TitaniumEmblemRenderer {
     window.addEventListener('resize', this.resize, { passive: true });
     document.addEventListener('visibilitychange', this.onVisibilityChange);
 
-    // Pause WebGL rendering cleanly when browser skips rendering via content-visibility: auto
     this.stage.addEventListener('contentvisibilityautostatechange', (e: Event) => {
       const skipped = (e as Event & { skipped?: boolean }).skipped ?? false;
       this.setPaused(skipped || document.hidden);
