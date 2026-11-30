@@ -20,7 +20,8 @@ const ANSI_CARD = `
                              Local-first ownership in inspectable files
                              Human sovereignty over final judgment
 
-  ${DIM}https://thinksmart.systems · https://github.com/thinksmart-systems${RESET}
+  ${DIM}https://thinksmart.systems · hello@thinksmart.systems${RESET}
+  ${DIM}https://github.com/thinksmart-systems${RESET}
 `;
 
 function withSecurityHeaders(headers, isRoot) {
