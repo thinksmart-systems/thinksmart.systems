@@ -22,9 +22,17 @@
   --text-body: 1.0625rem;
   --text-sm: 0.875rem;
 
-  /* Layout */
+  /* Layout & Spacing (canonical 8-tier scale) */
   --container-max: 70rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-section: clamp(4rem, 8vw, 7rem);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -86,7 +94,7 @@ a {
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
   z-index: 100;
-  padding: 0.5rem 0.875rem;
+  padding: var(--space-2) var(--space-4);
   background-color: var(--paper);
   color: var(--ink);
   font-size: var(--text-sm);
@@ -107,7 +115,7 @@ a {
   position: relative;
   width: 100%;
   height: 100dvh;
-  background: radial-gradient(circle at 50% 46%, #0e0e11 0%, #070708 62%, #050506 100%);
+  background: radial-gradient(circle at 50% 46%, var(--ink) 0%, var(--obsidian) 62%, var(--obsidian) 100%);
   overflow: clip;
   isolation: isolate;
 }
@@ -192,17 +200,17 @@ a {
 .header-inner {
   width: min(var(--container-max), 100%);
   margin-inline: auto;
-  padding: 0.9rem var(--gutter);
+  padding: var(--space-4) var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--space-6);
 }
 
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--space-3);
   min-block-size: 32px;
   white-space: nowrap;
 }
@@ -213,7 +221,7 @@ a {
 }
 
 .brand-wordmark {
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -222,7 +230,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 2.2vw, 1.75rem);
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -233,7 +241,7 @@ a {
 .nav-links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--space-1);
   min-block-size: 32px;
   color: var(--ink-muted);
   transition: color 160ms var(--ease-out);
@@ -246,7 +254,7 @@ a {
 
 .ext-arrow {
   display: inline-block;
-  font-size: 0.85em;
+  font-size: var(--text-sm);
   transition: transform 160ms var(--ease-out);
 }
 
@@ -265,13 +273,13 @@ a:hover .ext-arrow {
 }
 
 .section {
-  padding-block: clamp(4.25rem, 8vw, 7rem);
+  padding-block: var(--space-section);
   scroll-margin-top: 5rem;
 }
 
 /* Monograph Opening H1 */
 .intro-section {
-  padding-block: clamp(4.5rem, 9vw, 7.5rem) clamp(3.5rem, 6.5vw, 5.5rem);
+  padding-block: var(--space-section);
 }
 
 .intro-section h1 {
@@ -286,7 +294,7 @@ a:hover .ext-arrow {
 }
 
 .intro-lead {
-  margin: 1.5rem 0 0;
+  margin: var(--space-6) 0 0;
   max-width: 56ch;
   font-size: var(--text-body);
   line-height: 1.62;
@@ -302,9 +310,9 @@ a:hover .ext-arrow {
 .section-header {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  gap: var(--space-6) var(--space-12);
   align-items: end;
-  margin-block-end: clamp(2.5rem, 5vw, 3.75rem);
+  margin-block-end: var(--space-12);
 }
 
 .section-header h2,
@@ -340,10 +348,10 @@ a:hover .ext-arrow {
 }
 
 .instrument-bay {
-  padding: clamp(1.75rem, 3.2vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
+  padding: var(--space-8) var(--space-8);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: var(--space-3);
 }
 
 .instrument-bay:first-child {
@@ -366,7 +374,7 @@ a:hover .ext-arrow {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem 0.85rem;
+  gap: var(--space-1) var(--space-3);
 }
 
 .bay-title-row h3 {
@@ -395,17 +403,17 @@ a:hover .ext-arrow {
 
 .bay-links {
   margin-block-start: auto;
-  padding-block-start: 0.85rem;
+  padding-block-start: var(--space-3);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem 1.5rem;
+  gap: var(--space-3) var(--space-6);
 }
 
 .primary-domain-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--space-1);
   min-block-size: 28px;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -458,17 +466,17 @@ a:hover .ext-arrow {
 .substrate-bay {
   background-color: var(--paper-subtle);
   border: 1px solid var(--rule);
-  padding: clamp(1.75rem, 3.2vw, 2.5rem);
+  padding: var(--space-8);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  gap: var(--space-6) var(--space-12);
   align-items: start;
 }
 
 .substrate-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 /* Design Principles Section */
@@ -479,7 +487,7 @@ a:hover .ext-arrow {
 .principles-grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 2rem clamp(2rem, 5vw, 4rem);
+  gap: var(--space-8) var(--space-12);
   align-items: start;
 }
 
@@ -491,11 +499,11 @@ a:hover .ext-arrow {
 }
 
 .principle-item {
-  padding-block: clamp(1.4rem, 2.6vw, 2rem);
+  padding-block: var(--space-8);
   border-block-end: 1px solid var(--rule);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0.75rem 2rem;
+  gap: var(--space-3) var(--space-8);
   align-items: baseline;
 }
 
@@ -522,7 +530,7 @@ a:hover .ext-arrow {
    ============================================================ */
 .site-footer {
   border-block-start: 1px solid var(--rule);
-  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  padding-block: var(--space-12);
 }
 
 .footer-inner {
@@ -530,19 +538,19 @@ a:hover .ext-arrow {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem 2.5rem;
+  gap: var(--space-6) var(--space-8);
 }
 
 .footer-brand-block {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: var(--space-2);
 }
 
 .footer-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-2);
   font-size: var(--text-body);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -554,7 +562,7 @@ a:hover .ext-arrow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.25rem;
+  gap: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }
@@ -572,7 +580,7 @@ a:hover .ext-arrow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.75rem;
+  gap: var(--space-3) var(--space-6);
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }
