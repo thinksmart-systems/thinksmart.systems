@@ -109,7 +109,7 @@ a {
 }
 
 /* ============================================================
-   Act I: Pure 3D Mirror-Polished Titanium Stage (Zero Chrome)
+   Act I: Pure 3D Mirror-Polished Titanium Stage
    ============================================================ */
 .hero {
   position: relative;
@@ -118,6 +118,38 @@ a {
   background: radial-gradient(circle at 50% 46%, var(--ink) 0%, var(--obsidian) 62%, var(--obsidian) 100%);
   overflow: clip;
   isolation: isolate;
+}
+
+.hero-caption {
+  position: absolute;
+  inset-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+  font-size: clamp(0.8125rem, 3.6vw, var(--text-body));
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+.hero-caption strong {
+  font-weight: 600;
+}
+
+.hero-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: 0.93em;
+  pointer-events: auto;
+}
+
+.hero-caption a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .hero-stage {
