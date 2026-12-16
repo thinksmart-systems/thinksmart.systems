@@ -6,20 +6,23 @@ const RESET = '\x1b[0m';
 
 const ANSI_CARD = `
   ${STONE}████████▀▀▀▀▀▀█▀▀▀▀▀▀█${RESET}   ${BOLD}${STONE}THINKSMART SYSTEMS${RESET}
-  ${STONE}██████████     ▀▄    █${RESET}   ${MUTED}Calm, local-first instruments for first-principles thinking.${RESET}
+  ${STONE}██████████     ▀▄    █${RESET}   ${MUTED}Local-first tools for reading, research, and design.${RESET}
   ${STONE}███████████▄     █   █${RESET}
   ${STONE}████████████     ██  █${RESET}   ${STONE}INSTRUMENTS${RESET}
   ${STONE}████████████      █  █${RESET}     M3         ${MUTED}https://m3.thinksmart.systems${RESET}
   ${STONE}█████████████      █ █${RESET}     Slowpage   ${MUTED}https://slowpage.app${RESET}
-  ${STONE}████████████▀    ▄▄▀ █${RESET}
-  ${STONE}████████████     ██  █${RESET}   ${STONE}SUBSTRATE${RESET}
+  ${STONE}████████████▀    ▄▄▀ █${RESET}     Cadio      ${MUTED}https://usecad.io${RESET}
+  ${STONE}████████████     ██  █${RESET}   ${STONE}FOUNDATION${RESET}
   ${STONE}████████████     █▀  █${RESET}     Alan       ${MUTED}https://alanworks.app${RESET}
   ${STONE}████████     █       █${RESET}
   ${STONE}████████▄▄▄▄▄█▄▄▄▄▄▄▄█${RESET}   ${STONE}PRINCIPLES${RESET}
-                             Primary sources and exact arithmetic
-                             Local-first ownership in inspectable files
-                             Human sovereignty over final judgment
+                             Keep the source close
+                             Keep judgment human
+                             Keep control local
+                             Respect attention
+                             Make methods reusable
 
+  ${DIM}https://github.com/thinksmart-systems/.github/blob/main/docs/manifesto.md${RESET}
   ${DIM}https://thinksmart.systems · hello@thinksmart.systems${RESET}
   ${DIM}https://github.com/thinksmart-systems${RESET}
 `;
