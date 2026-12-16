@@ -398,10 +398,6 @@ a:hover .ext-arrow {
   padding-inline-end: 0;
 }
 
-.instrument-bay .bay-title-row {
-  flex-direction: column;
-}
-
 .bay-role {
   margin: 0;
   font-size: var(--text-sm);
@@ -409,25 +405,13 @@ a:hover .ext-arrow {
   color: var(--ink-muted);
 }
 
-.bay-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-3);
-}
-
-.bay-title-row h3 {
+.instrument-bay h3,
+.substrate-meta h3 {
   margin: 0;
   font-size: var(--text-body);
   font-weight: 600;
   line-height: 1.35;
   color: var(--ink);
-}
-
-.bay-tagline {
-  font-size: var(--text-body);
-  color: var(--ink-muted);
-  line-height: 1.45;
 }
 
 .bay-summary,
