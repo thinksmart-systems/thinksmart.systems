@@ -6,7 +6,7 @@
     <title>ThinkSmart Systems</title>
     <meta
       name="description"
-      content="Calm, local-first tools for reading, research, and design. Explore Slowpage, M3, Cadio, and Alan."
+      content="We build Alan, a local agent runtime, and three apps that use it. Read books in Slowpage, study company filings in M3 and model parts in Cadio."
     />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#070708" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="ThinkSmart Systems" />
     <meta
       property="og:description"
-      content="Calm, local-first tools for reading, research, and design. Explore Slowpage, M3, Cadio, and Alan."
+      content="We build Alan, a local agent runtime, and three apps that use it. Read books in Slowpage, study company filings in M3 and model parts in Cadio."
     />
     <meta property="og:url" content="https://thinksmart.systems" />
     <meta property="og:image" content="https://thinksmart.systems/og-image.png" />
@@ -63,7 +63,7 @@
         </div>
         <div class="hero-caption">
           <strong>ThinkSmart Systems</strong>
-          <a href="#architecture">Instruments <span aria-hidden="true">↓</span></a>
+          <a href="#architecture">Apps <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
@@ -91,8 +91,8 @@
 
             <nav aria-label="Primary">
               <ul class="nav-links" role="list">
-                <li class="nav-anchor"><a href="#architecture">Instruments</a></li>
-                <li class="nav-anchor"><a href="#principles">Principles</a></li>
+                <li class="nav-anchor"><a href="#architecture">Apps</a></li>
+                <li class="nav-anchor"><a href="#principles">How it works</a></li>
                 <li>
                   <a href="https://github.com/thinksmart-systems" target="_blank" rel="noopener noreferrer">
                     <span>GitHub</span><span class="ext-arrow" aria-hidden="true">↗</span>
@@ -105,9 +105,9 @@
 
         <section class="section intro-section" aria-labelledby="monograph-heading">
           <div class="container">
-            <h1 id="monograph-heading" tabindex="-1">Calm tools for reading, research, and design.</h1>
+            <h1 id="monograph-heading" tabindex="-1">Why put Alan in a book reader and a CAD system?</h1>
             <p class="intro-lead">
-              We build local-first software to remember the questions you care about, prepare work you can check, and turn useful methods into tools you own.
+              In a book, “this” might mean half a sentence. In a model, it might mean one of six identical holes. I’d rather point to the one I mean than describe it all over again in a chat window.
             </p>
           </div>
         </section>
@@ -115,22 +115,19 @@
         <section class="section architecture-section" id="architecture" aria-labelledby="architecture-heading">
           <div class="container">
             <div class="section-header">
-              <h2 id="architecture-heading">Three instruments, one foundation.</h2>
+              <h2 id="architecture-heading">Where we use Alan</h2>
               <p class="section-intro">
-                Slowpage helps you build knowledge. M3 turns evidence into insight. Cadio helps you shape the physical world through designs you can test and build. Alan brings programmable intelligence to all three.
+                Alan runs agents on your machine. Each app exposes a few things as files that an agent can read, like the page open in Slowpage or the current revision of a Cadio model.
               </p>
             </div>
 
             <div class="arch-stack">
               <div class="instruments-grid">
                 <article class="instrument-bay">
-                  <p class="bay-role">Deep reading</p>
-                  <div class="bay-title-row">
-                    <h3>Slowpage</h3>
-                    <span class="bay-tagline">Read slower. Understand more.</span>
-                  </div>
+                  <p class="bay-role">EPUB and PDF reader</p>
+                  <h3>Slowpage</h3>
                   <p class="bay-summary">
-                    Pick up an EPUB or PDF at the passage you saved. Write a note or ask Alan in the margin. The answer stays beside the words that prompted your question.
+                    A year after you highlighted a sentence, the bit you need may be in the paragraph above it. Open the note to get back to that page. Ask Alan about the passage and the reply stays in the margin.
                   </p>
                   <div class="bay-links">
                     <a
@@ -152,13 +149,10 @@
                 </article>
 
                 <article class="instrument-bay">
-                  <p class="bay-role">Equity research</p>
-                  <div class="bay-title-row">
-                    <h3>M3</h3>
-                    <span class="bay-tagline">What would change your mind?</span>
-                  </div>
+                  <p class="bay-role">Investment research</p>
+                  <h3>M3</h3>
                   <p class="bay-summary">
-                    Trace a figure to a filing. Record your reasoning and revisit it when new evidence arrives. M3 keeps your view alongside Alan’s objections. Research and simulation only.
+                    Membership fee revenue rose. Did the renewal rate improve? New stores could explain the increase. M3 lets you keep your explanation alongside Alan’s objection and revisit both when the next filing arrives.
                   </p>
                   <div class="bay-links">
                     <a
@@ -180,13 +174,10 @@
                 </article>
 
                 <article class="instrument-bay">
-                  <p class="bay-role">Programmable geometry</p>
-                  <div class="bay-title-row">
-                    <h3>Cadio</h3>
-                    <span class="bay-tagline">Will the next motor fit?</span>
-                  </div>
+                  <p class="bay-role">3D CAD</p>
+                  <h3>Cadio</h3>
                   <p class="bay-summary">
-                    Model a part visually or in Rust. An agent can edit the design and test its geometry. Our goal is for agents to build reusable modeling tools themselves.
+                    You can draw a motor plate or define it in Rust. In our example, changing the motor’s pilot diameter resizes the bore. A test checks the clearance. We’d like agents to build the modeling tools too.
                   </p>
                   <div class="bay-links">
                     <a
@@ -219,11 +210,8 @@
 
               <article class="substrate-bay">
                 <div class="substrate-meta">
-                  <p class="bay-role">Personal computing</p>
-                  <div class="bay-title-row">
-                    <h3>Alan</h3>
-                    <span class="bay-tagline">Everything is a file. Even an agent.</span>
-                  </div>
+                  <p class="bay-role">Agent runtime</p>
+                  <h3>Alan</h3>
                   <div class="bay-links">
                     <a
                       href="https://alanworks.app"
@@ -243,7 +231,7 @@
                   </div>
                 </div>
                 <p class="substrate-summary">
-                  Each app controls what Alan can access. You can inspect an agent’s tools, memory, and work through files. We’re exploring how Alan could recheck a question you’ve delegated when the evidence changes, without waiting for another prompt.
+                  An agent runs as a process. Its tools, memory and state are available as files. We’re working out when it makes sense for Alan to pick up an old question on its own. One experiment we’d like to try is asking Alan just once to look for that renewal rate in future filings.
                 </p>
               </article>
             </div>
@@ -253,34 +241,26 @@
         <section class="section principles-section" id="principles" aria-labelledby="principles-heading">
           <div class="container principles-grid">
             <div class="principles-lead">
-              <h2 id="principles-heading">Design principles.</h2>
+              <h2 id="principles-heading">How the apps work</h2>
               <div class="bay-links">
                 <a href="https://github.com/thinksmart-systems/.github/blob/main/docs/manifesto.md" class="primary-domain-link">
-                  Read the manifesto <span class="ext-arrow" aria-hidden="true">↗</span>
+                  Why we build these tools <span class="ext-arrow" aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
 
             <ul class="principles-list" role="list">
               <li class="principle-item">
-                <h3>Keep the source close</h3>
-                <p>A note should take you back to the passage. A measurement should point to the feature and revision it came from.</p>
+                <h3>What leaves my machine?</h3>
+                <p>Books, notes and designs live locally. A question sent to a remote model can include an excerpt. Reading a page and asking a model about it are separate actions.</p>
               </li>
               <li class="principle-item">
-                <h3>Keep judgment human</h3>
-                <p>Code checks the figures and geometry. An agent can find a counterexample. You decide whether it changes your mind.</p>
+                <h3>Who does the arithmetic?</h3>
+                <p>M3 calculates the figures in Rust. Alan can look for an explanation in the filing. If the company only reports total fees, we still don’t know the renewal rate. M3 is for research and simulation only.</p>
               </li>
               <li class="principle-item">
-                <h3>Keep control local</h3>
-                <p>Your work lives on your machine. You should know what leaves it and be able to withdraw access.</p>
-              </li>
-              <li class="principle-item">
-                <h3>Respect attention</h3>
-                <p>When a check finds nothing, let the person carry on. When evidence is missing, say what remains unknown.</p>
-              </li>
-              <li class="principle-item">
-                <h3>Make methods reusable</h3>
-                <p>A good solution to one problem can become a tool you can test, change, and use again.</p>
+                <h3>What if the part changed?</h3>
+                <p>Cadio can check which revision an agent used. If you edited the part while the agent was working, Cadio can reject the plan and leave your edit intact.</p>
               </li>
             </ul>
           </div>
@@ -308,7 +288,7 @@
                 <span>ThinkSmart Systems</span>
               </div>
               <p class="footer-colophon">
-                <span>Built cleanly on local files.</span>
+                <span>Try this in a terminal</span>
                 <span class="footer-curl">curl https://thinksmart.systems</span>
               </p>
             </div>
